@@ -17,8 +17,10 @@ import (
 )
 
 // WaitTimeout is the timeout, in seconds, of the asynchronous wake hook. Claude Code enforces
-// it even for asynchronous hooks, so it bounds how long an idle agent can be woken.
-const WaitTimeout = 86400
+// it even for asynchronous hooks, so it bounds how long an idle agent can be woken by its
+// connector: about 23 days, below 2^31-1 milliseconds, the largest delay a JavaScript timer
+// takes without firing at once.
+const WaitTimeout = 2000000
 
 // ClaudeVersionTimeout bounds how long install waits for `claude --version`.
 const ClaudeVersionTimeout = claudecode.VersionTimeout

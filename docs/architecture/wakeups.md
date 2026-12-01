@@ -20,10 +20,10 @@ A wait started right after the turn ended may find the session still `busy` (the
 `agora install claude-code` adds the hook next to the connector's on each of those events (see [Setup](setup.md)):
 
 ```json
-{ "hooks": [{ "type": "command", "command": "<agora> hook claude-code-wait", "async": true, "asyncRewake": true, "timeout": 86400 }] }
+{ "hooks": [{ "type": "command", "command": "<agora> hook claude-code-wait", "async": true, "asyncRewake": true, "timeout": 2000000 }] }
 ```
 
-Claude Code enforces the hook's `timeout` (in seconds) even for asynchronous hooks; when it runs out, the agent is not woken until its next turn.
+Claude Code enforces the hook's `timeout` (in seconds) even for asynchronous hooks and ends the hook quietly when it runs out. 2000000 seconds (about 23 days) stays below 2^31-1 milliseconds, the largest delay a JavaScript timer takes without firing at once. For a session whose process the hub knows, it keeps the idle agent wakeable by its connector for that long; a session with an unknown process ends after 6 hours without events (see [Liveness](sessions.md#liveness)), and its wait ends with it. An agent idle for longer than the timeout has no connector waiting: only the wake command can wake it until its next turn arms a new wait.
 
 ## Wake command (other tools)
 

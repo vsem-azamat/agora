@@ -185,7 +185,7 @@ func TestInstallIntoMissingSettings(t *testing.T) {
 	}
 	for _, ev := range []string{"Stop", "StopFailure"} {
 		wait := s["hooks"].(map[string]any)[ev].([]any)[1].(map[string]any)["hooks"].([]any)[0].(map[string]any)
-		if wait["asyncRewake"] != true || wait["timeout"] != float64(86400) || wait["type"] != "command" {
+		if wait["asyncRewake"] != true || wait["timeout"] != float64(2000000) || wait["type"] != "command" {
 			t.Errorf("%s wait hook: %v", ev, wait)
 		}
 	}
